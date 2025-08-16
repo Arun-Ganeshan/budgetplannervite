@@ -1,0 +1,197 @@
+/* Background and centering */
+.dashboard {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  background: linear-gradient(135deg, #000000, #555555, #ffffff);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+}
+
+/* Glassmorphic planner card */
+.planner-box {
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(14px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 40px 35px;
+  width: 100%;
+  max-width: 700px;
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.planner-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4);
+}
+
+/* Title */
+.title {
+  font-size: 34px;
+  font-weight: 800;
+  margin-bottom: 25px;
+  text-shadow: 0 3px 8px rgba(0,0,0,0.35);
+}
+
+/* Form section */
+.form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+}
+
+input, select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  background: rgba(0,0,0,0.3);
+  color: #fff;
+  font-size: 16px;
+  outline: none;
+  transition: border 0.3s, box-shadow 0.3s;
+}
+
+input:focus, select:focus {
+  border-color: #888;
+  box-shadow: 0 0 10px rgba(255,255,255,0.3);
+}
+
+/* Input labels */
+.input-group label {
+  position: absolute;
+  left: 15px;
+  top: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  transition: 0.3s;
+  pointer-events: none;
+}
+
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label {
+  top: -8px;
+  left: 12px;
+  font-size: 12px;
+  color: #cbd5ff;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 0 5px;
+  border-radius: 4px;
+}
+
+/* Buttons */
+.btn-add, .button-group button {
+  flex: 1;
+  padding: 12px 0;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+  outline: none; /* remove focus outline */
+}
+
+.btn-add {
+  background: #444;
+  color: #fff;
+}
+
+.btn-add:hover {
+  background: #666;
+  transform: translateY(-2px);
+}
+
+/* Transactions */
+.transactions {
+  max-height: 220px;
+  overflow-y: auto;
+  margin: 15px 0;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  padding: 5px 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.3) transparent;
+  outline: none;
+}
+
+.transactions::-webkit-scrollbar {
+  width: 8px;
+}
+
+.transactions::-webkit-scrollbar-thumb {
+  background-color: rgba(255,255,255,0.3);
+  border-radius: 4px;
+}
+
+.transaction {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 14px;
+  margin: 6px 0;
+  background: rgba(0,0,0,0.2);
+  transition: background 0.3s;
+}
+
+.transaction:hover {
+  background: rgba(0,0,0,0.3);
+}
+
+.transaction.income { color: #0a8f34; }
+.transaction.expense { color: #b91c1c; }
+
+.transaction .desc { font-weight: 700; }
+.transaction .date { font-size: 12px; color: rgba(255,255,255,0.75); }
+
+/* Delete button inside transaction */
+.transaction button {
+  background: none;
+  border: none;
+  outline: none;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Chart */
+.chart-box {
+  border-radius: 20px;
+  padding: 20px;
+  margin: 25px 0;
+  background: rgba(0,0,0,0.2);
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+/* Summary */
+.summary {
+  border-top: 1px solid rgba(255,255,255,0.25);
+  padding-top: 18px;
+}
+.summary h2 { font-size: 22px; margin-bottom: 12px; }
+.summary .income { color: #0a8f34; font-weight: 800; }
+.summary .expense { color: #b91c1c; font-weight: 800; }
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gradientShift {
+  0% { background-position:0% 50%; }
+  50% { background-position:100% 50%; }
+  100% { background-position:0% 50%; }
+}
